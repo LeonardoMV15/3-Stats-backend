@@ -23,13 +23,9 @@ const userSchema = new Schema(
     password: {
       type: String,
       required: [true, 'Password is required.']
-    },
-    workouts: [
-  {
-    type: Schema.Types.ObjectId,
-    ref: "Workout"
-  }
-]
+    }
+   
+
   },
   {
     // this second object adds extra properties: `createdAt` and `updatedAt`    

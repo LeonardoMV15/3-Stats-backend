@@ -27,15 +27,31 @@ router.get("/:workoutId",verifyToken, async (req, res) => {
   res.status(200).json(workout);
 });
 
-router.post("/post", async(req,res) => {
+
+router.get("/user/:userId",  async (req, res) => {
+
+  const user_Id = req.params.userId
+
+  const workout = await Workout.find({ userId: user_Id });
+
+
+ if (!workout) {
+    return res.status(404).json({ error: "Workout not found" });
+  }
+
+    res.status(200).json(workout);
+})
+
+router.post("/post", verifyToken, async(req,res) => {
 
 const userId = req.payload._id
+console.log(req.payload)
 
 const newWorkout = {
     userId:userId,
-    title: req.bosy.title,
-    description: req.bosy.description,
-    duration: req.body,duration,
+    title: req.body.title,
+    description: req.body.description,
+    duration: req.body.duration,
     shoutsCount: req.body.shoutsCount,
     image:req.body.image
 
