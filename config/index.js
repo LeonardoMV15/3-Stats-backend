@@ -15,7 +15,7 @@ function config(app) {
   // ℹ️ Configures CORS to allow requests only from the specified origin
   app.use(
     cors({
-      origin: [process.env.ORIGIN]
+      origin: `${import.meta.env.ORIGIN}`
     })
   );
   
