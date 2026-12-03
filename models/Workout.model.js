@@ -26,7 +26,40 @@ const workoutSchema = new Schema(
     },
     shoutsCount:{
       type:Number
-    }
+    },
+    madeShots:{
+      type:Number
+    },
+     leftCornerTotal:{
+      type:Number
+    }, 
+    leftCornerMade:{
+      type:Number
+    },
+    leftWingTotal:{
+      type:Number
+    }, 
+     leftWingMade:{
+      type:Number
+    }, 
+    frontTotal:{
+      type:Number
+    },
+     frontMade:{
+      type:Number
+    }, 
+     rightWingTotal:{
+      type:Number
+    },
+    rightWingMade:{
+      type:Number
+    },
+     rightCornerTotal:{
+      type:Number
+    },
+    rightCornerMade:{
+      type:Number
+    },
   },
   {
     // this second object adds extra properties: `createdAt` and `updatedAt`    

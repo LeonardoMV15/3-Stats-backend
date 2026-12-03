@@ -13,8 +13,12 @@ const userSchema = new Schema(
       lowercase: true,
       trim: true
     },
-    
+
     username: String,
+    image: {
+      type: String,
+      default: null
+    },
     role: {
       type: String,
       enum: ["user", "admin" , "coach"],

@@ -12,7 +12,7 @@ const User = require("../models/User.model");
 
 router.post("/signup", async (req, res) => {
 
-  const { email, password, name } = req.body;
+  const { email, password, username } = req.body;
 
   if (!email || !password) {
     res.status(400).json({ message: "Email and Password are required" });
@@ -51,7 +51,7 @@ router.post("/signup", async (req, res) => {
   const newUser = {
     email: email,
     password: passwordHash,
-    username: name,
+    username: username,
   };
 
    await User.create(newUser);
@@ -97,8 +97,14 @@ router.post("/login", async (req, res) => {
    res.status(200).json({ authToken, payload });
 });
 
-router.get("/verify", verifyToken, (req, res) => {
-  res.status(200).json(req.payload);
+router.get("/verify", verifyToken, async (req, res) => {
+  const user = await User.findById(req.payload._id).select("-password");
+
+  if (!user) {
+    return res.status(404).json({ message: "User not found" });
+  }
+
+  res.status(200).json(user);
 });
 
 module.exports = router;
