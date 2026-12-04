@@ -13,11 +13,7 @@ function config(app) {
   app.set("trust proxy", 1);
   
   // ℹ️ Configures CORS to allow requests only from the specified origin
-  app.use(
-    cors({
-  origin: process.env.ORIGIN
-    })
-  );
+ app.use(cors());
   
   // ℹ️ Logs requests in the development environment
   app.use(logger("dev")); 
